@@ -38,7 +38,7 @@ Three Claude models were run three times per version on 17 December 2026. The do
 
 The answer key was corrected once after these runs. It had rejected a citation of section 10 as a whole, although section 17.6 refers to it that way. This raised one Haiku answer from 0.95 to 1.0 and changed no outcomes.
 
-**This family is too easy to separate the three Claude models tested.** It shows the format, the matched versions and the grading. A useful benchmark needs harder cases, such as longer contracts, linked amendments and conflicting records spread across more files.
+**This family is too easy to separate the three Claude models tested.** It shows the format, the matched versions and the grading. A useful benchmark needs harder cases, such as longer contracts, linked amendments, conflicting records spread across more files, and cases that real reviewers or models got wrong.
 
 ## Limits
 

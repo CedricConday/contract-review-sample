@@ -53,7 +53,7 @@ def answer_key(outcome, actual, required):
     return {
         "LC-1": item(outcome, ["1.3", "11.2"], ["1.4", "5.1", "5.2", "11.1", "11.3"],
                      actual_eur=actual, required_eur=required),
-        "LC-2": item("pass", ["17.6"], ["10.1", "10.2", "11.1", "11.2", "11.3"], "AP-101"),
+        "LC-2": item("pass", ["17.6"], ["10", "10.1", "10.2", "11.1", "11.2", "11.3"], "AP-101"),
         "RN-1": item("flag", ["4.2"], ["4.1"]),
         "PY-1": item("escalate", ["6.1"], ["5.2", "6.2"]),
     }

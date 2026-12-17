@@ -39,7 +39,7 @@ for n in VERSIONS:
     lc1 = key(n)["LC-1"]
     assert (lc1["outcome"] == "pass") == (lc1["actual_eur"] >= lc1["required_eur"])
     contract = (ROOT / "tasks" / n / "environment/workspace/contract.md").read_text()
-    sections = set(re.findall(r"^(\d+\.\d+) ", contract, re.M))
+    sections = set(re.findall(r"^(?:## )?(\d+(?:\.\d+)?)\.? ", contract, re.M))
     for rule in key(n).values():
         assert set(rule["sections"]) | set(rule["also_accepted"]) <= sections
 assert [changed_lines("1-original", n) for n in VERSIONS] == [0, 2, 1, 1]

@@ -11,7 +11,11 @@ The same review appears in four versions. Four rules are checked each time, but 
 | `3-changed-term` | The fee definition no longer includes premium support | Flag: 180,000 against 186,000 |
 | `4-changed-rule` | A playbook amendment takes effect before signature | Flag: 207,000 against 217,000 |
 
-In versions 3 and 4 the liability clause itself does not change. The other three rules cover a valid approval for an override, an approval given by the wrong role, and an approval with no written record.
+In versions 3 and 4 the liability clause itself does not change. The other three rules test approvals:
+
+- **LC-2, data protection liability:** an override in section 17.6 breaks the rule, but approval AP-101 covers it. AP-101 replaces the stricter AP-087, and relying on the older record gives the wrong answer.
+- **RN-1, renewal notice:** the approval was given by the wrong role.
+- **PY-1, payment period:** the deal file mentions an approval, but there is no written record.
 
 ## Scoring
 
@@ -24,15 +28,17 @@ Grading is plain code, with no model as judge. Always answering `flag` averages 
 
 The reference solution scores 1.0 on all four tasks in Harbor 0.28.0.
 
-Three models were run three times per version on 17 December 2026. The documents were supplied in the prompt with no tools, outside Harbor.
+Three Claude models were run three times per version on 17 December 2026. The documents were supplied in the prompt with no tools, outside Harbor. The script is `tools/run_baseline.py` and all 36 answers are in `results/`.
 
 | Model | Correct outcomes | Families solved | Mean task reward |
 | --- | --- | --- | --- |
-| Claude Haiku 5.5 | 48 of 48 | 3 of 3 | 0.996 |
+| Claude Haiku 5.5 | 48 of 48 | 3 of 3 | 1.000 |
 | Claude Sonnet 5.5 | 48 of 48 | 3 of 3 | 1.000 |
 | Claude Opus 5.5 | 48 of 48 | 3 of 3 | 1.000 |
 
-**This family is too easy to separate current models.** It shows the format, the matched versions and the grading. A useful benchmark needs harder cases, such as longer contracts, linked amendments and conflicting records spread across more files.
+The answer key was corrected once after these runs. It had rejected a citation of section 10 as a whole, although section 17.6 refers to it that way. This raised one Haiku answer from 0.95 to 1.0 and changed no outcomes.
+
+**This family is too easy to separate the three Claude models tested.** It shows the format, the matched versions and the grading. A useful benchmark needs harder cases, such as longer contracts, linked amendments and conflicting records spread across more files.
 
 ## Limits
 
@@ -45,5 +51,7 @@ Three models were run three times per version on 17 December 2026. The documents
 ```bash
 python3 tools/build.py    # rebuild tasks/ from source/
 python3 tools/check.py    # check the answer key and grader
+python3 tools/score_family.py results/claude-haiku-5-5/1    # score saved answers
+python3 tools/run_baseline.py my-results    # rerun the models (needs the Claude Code CLI)
 harbor run -p tasks/1-original -a oracle
 ```

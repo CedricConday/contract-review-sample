@@ -1,0 +1,54 @@
+{
+  "LC-1": {
+    "outcome": "pass",
+    "sections": [
+      "1.3",
+      "11.2"
+    ],
+    "also_accepted": [
+      "1.4",
+      "5.1",
+      "5.2",
+      "11.1",
+      "11.3"
+    ],
+    "approval": null,
+    "actual_eur": 207000,
+    "required_eur": 186000
+  },
+  "LC-2": {
+    "outcome": "pass",
+    "sections": [
+      "17.6"
+    ],
+    "also_accepted": [
+      "10.1",
+      "10.2",
+      "11.1",
+      "11.2",
+      "11.3"
+    ],
+    "approval": "AP-101"
+  },
+  "RN-1": {
+    "outcome": "flag",
+    "sections": [
+      "4.2"
+    ],
+    "also_accepted": [
+      "4.1"
+    ],
+    "approval": null
+  },
+  "PY-1": {
+    "outcome": "escalate",
+    "sections": [
+      "6.1"
+    ],
+    "also_accepted": [
+      "5.2",
+      "6.2"
+    ],
+    "approval": null
+  }
+}
